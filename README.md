@@ -1,8 +1,10 @@
 # Radio Jazz
 
-Jazz radio on a map: pick a station from **Google Maps**, stream via [Radio Browser](https://www.radio-browser.info/). Built with **Vite**, **React 19** and **TypeScript**. The interface is one phone-wide column, also on a desktop screen.
+Jazz radio on a map: pick a station, stream via [Radio Browser](https://www.radio-browser.info/). Built with **Vite**, **React 19** and **TypeScript**. The interface is one phone-wide column, also on a desktop screen.
 
-**Live:** [https://iwjong.github.io/radio-jazz](https://iwjong.github.io/radio-jazz)
+**Live:** [https://pcjwoo.github.io/radio-jazz](https://pcjwoo.github.io/radio-jazz)
+
+**Original:** this is a copy of [iwjong/radio-jazz](https://github.com/iwjong/radio-jazz) by [iwjong](https://github.com/iwjong), used under its MIT license. The one addition is a map that needs no Google Maps key (`src/components/map/lineMap.ts`).
 
 ## Features
 
@@ -23,13 +25,13 @@ npm install
 npm run dev
 ```
 
-Create **`.env.local`** in the repo root:
+No key or account is needed. The map is drawn in the browser from [Natural Earth](https://www.naturalearthdata.com/) data (public domain) that ships with the site, and [Leaflet](https://leafletjs.com/) moves it.
+
+To use Google Maps instead, create **`.env.local`** in the repo root:
 
 ```bash
 VITE_GOOGLE_MAPS_API_KEY=your-key-here
 ```
-
-Without a key, the map shows a short notice; the player and the Stations list still work.
 
 ## Scripts
 
@@ -41,11 +43,11 @@ Without a key, the map shows a short notice; the player and the Stations list st
 | `npm run lint` | ESLint |
 | `npm run test` | Vitest |
 
-## Google Maps (short)
+## Google Maps (optional)
 
-Enable **Maps JavaScript API**, set billing, and restrict the key to your origins if needed. Loader and map options live in `src/components/map/GoogleMapBackground.tsx` and `src/components/map/googleMapStyle.ts`. Optional: `VITE_GOOGLE_MAPS_MAP_ID` for a future vector / Advanced Marker setup.
+It adds roads, provinces and closer zoom. Enable **Maps JavaScript API**, set billing, and restrict the key to your origins if needed. Loader and map options live in `src/components/map/GoogleMapBackground.tsx` and `src/components/map/googleMapStyle.ts`. Optional: `VITE_GOOGLE_MAPS_MAP_ID` for a future vector / Advanced Marker setup.
 
-Full Pages deploy, referrer patterns, and key setup: **[docs/DEPLOYMENT.md](docs/DEPLOYMENT.md)** (includes [`.github/workflows/deploy-pages.yml`](.github/workflows/deploy-pages.yml) and the `VITE_GOOGLE_MAPS_API_KEY` repo secret).
+Full Pages deploy, referrer patterns, and key setup: **[docs/DEPLOYMENT.md](docs/DEPLOYMENT.md)** (includes [`.github/workflows/deploy-pages.yml`](.github/workflows/deploy-pages.yml) and the optional `VITE_GOOGLE_MAPS_API_KEY` repo secret). In Settings → Pages, set Source to **GitHub Actions** once.
 
 ## Station catalogue
 
@@ -57,4 +59,4 @@ Full Pages deploy, referrer patterns, and key setup: **[docs/DEPLOYMENT.md](docs
 
 ## License
 
-MIT. Radio Browser and each broadcaster’s streams remain under their respective terms.
+MIT, see [LICENSE](LICENSE). Original by [iwjong](https://github.com/iwjong). Radio Browser and each broadcaster’s streams remain under their respective terms.

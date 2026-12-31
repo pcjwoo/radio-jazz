@@ -1,5 +1,7 @@
 # Radio Jazz — Deployment and operations
 
+The Google Maps key is optional. Without one the site draws its own map (`src/components/map/lineMap.ts`), and the steps about Google Cloud can be skipped.
+
 This guide covers deploying the static **Vite + React** app from a Git repository to **GitHub Pages, Netlify, Vercel, Cloudflare Pages**, using a custom domain, and securing the **Google Maps API key**.
 
 ---
@@ -92,7 +94,7 @@ Optional **`VITE_GOOGLE_MAPS_MAP_ID`** is reserved for a future vector / Advance
 
 ### GitHub Pages (this repo)
 
-Project Pages URL shape: `https://<username>.github.io/<repository>/` — for example [https://iwjong.github.io/radio-jazz/](https://iwjong.github.io/radio-jazz/).
+Project Pages URL shape: `https://<username>.github.io/<repository>/` — for example [https://pcjwoo.github.io/radio-jazz/](https://pcjwoo.github.io/radio-jazz/).
 
 1. **Pages source:** **Settings → Pages → Build and deployment**. Set **Source** to **GitHub Actions** (static upload from CI, not Jekyll branch builds).
 2. **Repository secret:** **Settings → Secrets and variables → Actions → New repository secret**  
@@ -101,7 +103,7 @@ Project Pages URL shape: `https://<username>.github.io/<repository>/` — for ex
 3. **Workflow:** [`.github/workflows/deploy-pages.yml`](../.github/workflows/deploy-pages.yml) runs on push to `main` or `master`. It sets `VITE_BASE_URL` to `/<repository-name>/` so Vite emits correct asset URLs under the project path.
 4. **Google key HTTP referrers:** include  
    `https://<username>.github.io/<repository>/*`  
-   (example: `https://iwjong.github.io/radio-jazz/*`).
+   (example: `https://pcjwoo.github.io/radio-jazz/*`).
 5. After the first successful run, confirm the site URL under **Settings → Pages**.
 
 **Optional — mimic Pages locally after build:**

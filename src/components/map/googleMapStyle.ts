@@ -51,11 +51,11 @@ export function getGoogleMapsScriptUrl(apiKey: string): string {
 }
 
 /** Mixes of --text (white) into --bg (blue), as in index.css: 10 % is --fill, 45 % is --line. */
-const SEA = "#0005f4";
-const LAND = "#1a1ef5"; // 10 %
+export const SEA = "#0005f4";
+export const LAND = "#1a1ef5"; // 10 %
 const FAINT = "#4044f7"; // 25 %: roads, province lines
-const LINE = "#7376f9"; // 45 %: country borders
-const NAME = "#999bfb"; // 60 %: place names. 3.31:1 on the land, kept under the stations on purpose
+export const LINE = "#7376f9"; // 45 %: country borders
+export const NAME = "#999bfb"; // 60 %: place names. 3.31:1 on the land, kept under the stations on purpose
 
 export const MAP_BACKGROUND = SEA;
 
